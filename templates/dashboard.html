@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Clothing Donation Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="hero-section text-center py-5">
+            <h1 class="display-5 text-readable">Welcome, {{ current_user.username }}!</h1>
+            <p class="lead text-readable">Your personal donation dashboard</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card bg-primary-gradient text-white h-100 interactive-hover">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-4">
+                        <i class="fas fa-coins fa-3x"></i>
+                    </div>
+                    <div class="col-8 text-end">
+                        <div class="number text-bold">{{ current_user.points }}</div>
+                        <div class="label text-bold">Total Points</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card bg-success-gradient text-white h-100 interactive-hover">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-4">
+                        <i class="fas fa-tshirt fa-3x"></i>
+                    </div>
+                    <div class="col-8 text-end">
+                        <div class="number text-bold">{{ donations|length }}</div>
+                        <div class="label text-bold">Total Donations</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card bg-info-gradient text-white h-100 interactive-hover">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-4">
+                        <i class="fas fa-ticket-alt fa-3x"></i>
+                    </div>
+                    <div class="col-8 text-end">
+                        <div class="number text-bold">{{ current_user.coupons|length }}</div>
+                        <div class="label text-bold">Claimed Coupons</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card bg-warning-gradient text-white h-100 interactive-hover">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-4">
+                        <i class="fas fa-gift fa-3x"></i>
+                    </div>
+                    <div class="col-8 text-end">
+                        <div class="number text-bold">{{ 50 - (current_user.points % 50) if current_user.points < 50 else 0 }}</div>
+                        <div class="label text-bold">Points to Next Reward</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-5 mb-4">
+        <div class="card h-100 interactive-hover">
+            <div class="card-header bg-primary-gradient text-white border-0">
+                <h5 class="mb-0 text-bold"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-3">
+                    <a href="{{ url_for('donate') }}" class="btn btn-primary btn-lg interactive-hover">
+                        <i class="fas fa-donate me-2"></i>Donate Clothes
+                    </a>
+                    <a href="{{ url_for('claim_coupon') }}" class="btn btn-success btn-lg interactive-hover">
+                        <i class="fas fa-ticket-alt me-2"></i>Claim Coupons
+                    </a>
+                    <a href="{{ url_for('history') }}" class="btn btn-outline-primary btn-lg interactive-hover">
+                        <i class="fas fa-history me-2"></i>View Donation History
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-7">
+        <div class="card h-100 interactive-hover">
+            <div class="card-header bg-primary-gradient text-white border-0 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 text-bold"><i class="fas fa-receipt me-2"></i>Recent Donations</h5>
+            </div>
+            <div class="card-body">
+                {% if donations %}
+                    <div class="table-responsive">
+                        <table class="table table-hover table-dark">
+                            <thead>
+                                <tr>
+                                    <th class="text-bold">Item</th>
+                                    <th class="text-bold">Category</th>
+                                    <th class="text-bold">Condition</th>
+                                    <th class="text-bold">Points</th>
+                                    <th class="text-bold">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for donation in donations[:5] %}
+                                <tr>
+                                    <td class="text-bold">{{ donation.item_name }}</td>
+                                    <td><span class="badge bg-primary text-bold">{{ donation.category.title() }}</span></td>
+                                    <td><span class="badge bg-info text-bold">{{ donation.condition.title() }}</span></td>
+                                    <td><span class="badge bg-success text-bold">{{ donation.points_earned }} pts</span></td>
+                                    <td class="text-bold">{{ donation.date_donated.strftime('%Y-%m-%d') }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% if donations|length > 5 %}
+                        <a href="{{ url_for('history') }}" class="btn btn-outline-primary w-100 mt-2 interactive-hover">View All Donations</a>
+                    {% endif %}
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-tshirt fa-3x text-muted mb-3"></i>
+                        <p class="text-muted text-readable">No donations yet. <a href="{{ url_for('donate') }}" class="text-primary">Make your first donation!</a></p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Section -->
+{% if current_user.points > 0 %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card interactive-hover">
+            <div class="card-header bg-primary-gradient text-white border-0">
+                <h5 class="mb-0 text-bold"><i class="fas fa-chart-line me-2"></i>Reward Progress</h5>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <p class="mb-2 text-bold">Next Coupon (50 points)</p>
+                        <div class="progress progress-enhanced mb-3">
+                            <div class="progress-bar progress-bar-enhanced bg-success" 
+                                 role="progressbar" 
+                                 style="width: {{ [current_user.points, 50]|min / 50 * 100 }}%" 
+                                 aria-valuenow="{{ current_user.points }}" 
+                                 aria-valuemin="0" 
+                                 aria-valuemax="50">
+                            </div>
+                        </div>
+                        <p class="mb-0 text-bold"><strong>{{ current_user.points }}/50 points</strong></p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-ticket-alt fa-3x text-warning"></i>
+                        <p class="mb-0 text-bold">5% Discount</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Donation History - Clothing Donation Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section-title text-readable">Donation History</div>
+    
+    <div class="card border-0 shadow-sm card-enhanced">
+        <div class="card-header bg-primary-gradient text-white border-0">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 text-bold"><i class="fas fa-history me-2"></i>Donation Records</h5>
+                <a href="{{ url_for('donate') }}" class="btn btn-success btn-enhanced">
+                    <i class="fas fa-plus me-2"></i>New Donation
+                </a>
+            </div>
+        </div>
+        <div class="card-body bg-medium-dark">
+            <p class="text-muted mb-4 text-readable">Track all your donations and earned points</p>
+            
+            {% if donations %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-dark table-enhanced">
+                        <thead>
+                            <tr>
+                                <th class="text-bold"><i class="fas fa-tshirt me-2"></i>Item</th>
+                                <th class="text-bold"><i class="fas fa-tags me-2"></i>Category</th>
+                                <th class="text-bold"><i class="fas fa-star me-2"></i>Condition</th>
+                                <th class="text-bold"><i class="fas fa-coins me-2"></i>Points</th>
+                                <th class="text-bold"><i class="fas fa-calendar me-2"></i>Date</th>
+                                <th class="text-bold"><i class="fas fa-check-circle me-2"></i>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for donation in donations %}
+                            <tr>
+                                <td class="text-bold">
+                                    <strong>{{ donation.item_name }}</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-primary text-bold">{{ donation.category.title() }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info text-bold">{{ donation.condition.title() }}</span>
+                                </td>
+                                <td>
+                                    <span class="badge bg-success text-bold">{{ donation.points_earned }} pts</span>
+                                </td>
+                                <td class="text-bold">{{ donation.date_donated.strftime('%Y-%m-%d %H:%M') }}</td>
+                                <td>
+                                    {% if donation.status == 'pending' %}
+                                        <span class="badge bg-warning text-dark text-bold"><i class="fas fa-clock me-1"></i>Pending</span>
+                                    {% elif donation.status == 'accepted' %}
+                                        <span class="badge bg-success text-bold"><i class="fas fa-check me-1"></i>Accepted</span>
+                                    {% elif donation.status == 'rejected' %}
+                                        <span class="badge bg-danger text-bold"><i class="fas fa-times me-1"></i>Rejected</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center mt-4">
+                    <div class="text-muted text-readable">
+                        Showing {{ donations|length }} donation{{ 's' if donations|length != 1 else '' }}
+                    </div>
+                    <div class="text-bold">
+                        <strong>Total Points Earned: {{ donations|sum(attribute='points_earned') }}</strong>
+                    </div>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-history fa-3x text-muted mb-4"></i>
+                    <h4 class="text-bold">No donations yet</h4>
+                    <p class="text-muted text-readable">You haven't made any donations.</p>
+                    <a href="{{ url_for('donate') }}" class="btn btn-success btn-lg btn-enhanced">
+                        <i class="fas fa-tshirt me-2"></i>Start Donating Now
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

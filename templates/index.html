@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section text-center py-5">
+    <div class="container">
+        <h1 class="display-4 text-readable">Donate Clothes, Earn Rewards!</h1>
+        <p class="lead text-readable">Help those in need while earning reward points that can be redeemed for discounts.</p>
+        
+        <div class="mt-4">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg btn-enhanced">
+                    <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-2 btn-enhanced">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-success btn-lg btn-enhanced">
+                    <i class="fas fa-user-plus me-2"></i>Register
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="section-title text-center text-readable">Why Donate With Us?</div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 text-center border-0 shadow-sm card-enhanced">
+                <div class="card-body">
+                    <div class="mb-4">
+                        <i class="fas fa-heart fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title text-bold">Make a Difference</h5>
+                    <p class="card-text text-readable">Your donations help those in need and support various charitable causes in our community.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center border-0 shadow-sm card-enhanced">
+                <div class="card-body">
+                    <div class="mb-4">
+                        <i class="fas fa-gift fa-3x text-success"></i>
+                    </div>
+                    <h5 class="card-title text-bold">Earn Rewards</h5>
+                    <p class="card-text text-readable">Receive reward points for every donation which can be redeemed for discount coupons.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center border-0 shadow-sm card-enhanced">
+                <div class="card-body">
+                    <div class="mb-4">
+                        <i class="fas fa-recycle fa-3x text-info"></i>
+                    </div>
+                    <h5 class="card-title text-bold">Environmental Impact</h5>
+                    <p class="card-text text-readable">Reduce waste by giving clothes a second life instead of sending them to landfills.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm card-enhanced">
+                <div class="card-header bg-primary-gradient text-white border-0">
+                    <h3 class="text-center mb-0 text-bold"><i class="fas fa-info-circle me-2"></i>How It Works</h3>
+                </div>
+                <div class="card-body p-5">
+                    <div class="row g-4">
+                        <div class="col-md-3 col-6 text-center">
+                            <div class="mb-3">
+                                <div class="fs-1 text-primary">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                            </div>
+                            <h5 class="text-bold">Create Account</h5>
+                            <p class="text-muted text-readable">Sign up and create your donation profile</p>
+                        </div>
+                        <div class="col-md-3 col-6 text-center">
+                            <div class="mb-3">
+                                <div class="fs-1 text-primary">
+                                    <i class="fas fa-tshirt"></i>
+                                </div>
+                            </div>
+                            <h5 class="text-bold">Donate Clothes</h5>
+                            <p class="text-muted text-readable">Submit details about your donation</p>
+                        </div>
+                        <div class="col-md-3 col-6 text-center">
+                            <div class="mb-3">
+                                <div class="fs-1 text-primary">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                            </div>
+                            <h5 class="text-bold">Earn Points</h5>
+                            <p class="text-muted text-readable">Receive points based on donation value</p>
+                        </div>
+                        <div class="col-md-3 col-6 text-center">
+                            <div class="mb-3">
+                                <div class="fs-1 text-primary">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                            </div>
+                            <h5 class="text-bold">Redeem Rewards</h5>
+                            <p class="text-muted text-readable">Claim discount coupons for partner stores</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-6 mx-auto">
+            <div class="card border-0 shadow-sm card-enhanced">
+                <div class="card-header bg-success-gradient text-white border-0 text-center">
+                    <h4 class="mb-0 text-bold"><i class="fas fa-percentage me-2"></i>Special Partner Offer</h4>
+                </div>
+                <div class="card-body text-center p-5">
+                    <i class="fas fa-percentage fa-3x text-success mb-4"></i>
+                    <h5 class="text-bold">Earn 5% Discount</h5>
+                    <p class="text-readable">Collect just 50 points to claim a 5% discount coupon for Reliance Trends and other partner stores!</p>
+                    <a href="{{ url_for('register') }}" class="btn btn-success btn-lg btn-enhanced">
+                        <i class="fas fa-user-plus me-2"></i>Join Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

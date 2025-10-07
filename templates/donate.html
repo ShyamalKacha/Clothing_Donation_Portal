@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Donate Clothes - Clothing Donation Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section-title text-readable">Donate Clothes</div>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm card-enhanced">
+                <div class="card-header bg-primary-gradient text-white border-0">
+                    <h3 class="mb-0 text-bold"><i class="fas fa-donate me-2"></i>Make a Donation</h3>
+                </div>
+                <div class="card-body bg-medium-dark">
+                    <div class="alert alert-info alert-enhanced">
+                        <i class="fas fa-info-circle me-2"></i>Each donation helps someone in need and earns you reward points!
+                    </div>
+                    
+                    <form method="POST">
+                        <div class="mb-4">
+                            <label for="item_name" class="form-label fw-bold text-bold text-readable">Item Description</label>
+                            <input type="text" class="form-control form-control-lg form-control-light" id="item_name" name="item_name" placeholder="e.g., Blue Cotton Shirt, Size M, Summer Wear" required>
+                            <div class="form-text text-subtle">Describe the item you're donating including size, brand, or any special features</div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="category" class="form-label fw-bold text-bold text-readable">Category</label>
+                                <select class="form-select form-select-lg form-control-light" id="category" name="category" required>
+                                    <option value="">Select a category</option>
+                                    <option value="shirt">Shirt</option>
+                                    <option value="pants">Pants</option>
+                                    <option value="dress">Dress</option>
+                                    <option value="jacket">Jacket/Sweater</option>
+                                    <option value="shoes">Shoes</option>
+                                    <option value="accessories">Accessories</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <label for="condition" class="form-label fw-bold text-bold text-readable">Condition</label>
+                                <select class="form-select form-select-lg form-control-light" id="condition" name="condition" required>
+                                    <option value="">Select condition</option>
+                                    <option value="good">Good (Worn a few times, excellent condition)</option>
+                                    <option value="fair">Fair (Worn regularly, average condition)</option>
+                                    <option value="poor">Poor (Worn out but still usable)</option>
+                                </select>
+                                <div class="form-text text-subtle">Points earned: Good(15), Fair(10), Poor(5)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="card border-0 bg-medium-dark mb-4 card-enhanced">
+                            <div class="card-header bg-info-gradient text-white border-0">
+                                <h5 class="mb-0 text-bold"><i class="fas fa-coins me-2"></i>Points System</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-4 mb-2">
+                                        <div class="card h-100 text-center border-0 shadow-sm bg-medium-dark text-readable-high-contrast card-enhanced">
+                                            <div class="card-body">
+                                                <i class="fas fa-star fa-2x text-warning mb-2"></i>
+                                                <h5 class="text-success text-bold">Good</h5>
+                                                <p class="card-text text-bold">15 Points</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <div class="card h-100 text-center border-0 shadow-sm bg-medium-dark text-readable-high-contrast card-enhanced">
+                                            <div class="card-body">
+                                                <i class="fas fa-star-half-alt fa-2x text-info mb-2"></i>
+                                                <h5 class="text-primary text-bold">Fair</h5>
+                                                <p class="card-text text-bold">10 Points</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-2">
+                                        <div class="card h-100 text-center border-0 shadow-sm bg-medium-dark text-readable-high-contrast card-enhanced">
+                                            <div class="card-body">
+                                                <i class="fas fa-star fa-2x text-secondary mb-2"></i>
+                                                <h5 class="text-secondary text-bold">Poor</h5>
+                                                <p class="card-text text-bold">5 Points</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg me-md-2 btn-enhanced">
+                                <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg btn-enhanced">
+                                <i class="fas fa-check me-2"></i>Submit Donation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

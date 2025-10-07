@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Clothing Donation Portal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="section-title text-readable">NGO Admin Dashboard</div>
+    <p class="text-muted text-readable">Manage donations, users and system settings</p>
+
+    <div class="row mb-5">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card bg-primary-gradient text-white h-100 card-enhanced">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-4">
+                            <i class="fas fa-tshirt fa-3x"></i>
+                        </div>
+                        <div class="col-8 text-end">
+                            <div class="number text-bold">{{ total_donations }}</div>
+                            <div class="label text-bold">Total Donations</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card bg-warning-gradient text-white h-100 card-enhanced">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-4">
+                            <i class="fas fa-clock fa-3x"></i>
+                        </div>
+                        <div class="col-8 text-end">
+                            <div class="number text-bold">{{ pending_donations }}</div>
+                            <div class="label text-bold">Pending</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card bg-success-gradient text-white h-100 card-enhanced">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-4">
+                            <i class="fas fa-check-circle fa-3x"></i>
+                        </div>
+                        <div class="col-8 text-end">
+                            <div class="number text-bold">{{ accepted_donations }}</div>
+                            <div class="label text-bold">Accepted</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card stat-card bg-danger-gradient text-white h-100 card-enhanced">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-4">
+                            <i class="fas fa-times-circle fa-3x"></i>
+                        </div>
+                        <div class="col-8 text-end">
+                            <div class="number text-bold">{{ rejected_donations }}</div>
+                            <div class="label text-bold">Rejected</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4 card-enhanced">
+                <div class="card-header bg-primary-gradient text-white border-0">
+                    <h5 class="mb-0 text-bold"><i class="fas fa-receipt me-2"></i>Recent Donations</h5>
+                </div>
+                <div class="card-body bg-medium-dark">
+                    {% if donations %}
+                        <div class="table-responsive">
+                            <table class="table table-hover table-dark table-enhanced">
+                                <thead>
+                                    <tr>
+                                        <th class="text-bold">User</th>
+                                        <th class="text-bold">Item</th>
+                                        <th class="text-bold">Category</th>
+                                        <th class="text-bold">Condition</th>
+                                        <th class="text-bold">Date</th>
+                                        <th class="text-bold">Status</th>
+                                        <th class="text-bold">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for donation in donations[:10] %}
+                                    <tr>
+                                        <td class="text-bold">
+                                            <strong>{{ donation.user.username if donation.user else 'N/A' }}</strong>
+                                        </td>
+                                        <td class="text-bold">{{ donation.item_name }}</td>
+                                        <td><span class="badge bg-info text-bold">{{ donation.category.title() }}</span></td>
+                                        <td><span class="badge bg-primary text-bold">{{ donation.condition.title() }}</span></td>
+                                        <td class="text-bold">{{ donation.date_donated.strftime('%Y-%m-%d') }}</td>
+                                        <td>
+                                            {% if donation.status == 'pending' %}
+                                                <span class="badge bg-warning text-dark text-bold"><i class="fas fa-clock me-1"></i>Pending</span>
+                                            {% elif donation.status == 'accepted' %}
+                                                <span class="badge bg-success text-bold"><i class="fas fa-check me-1"></i>Accepted</span>
+                                            {% elif donation.status == 'rejected' %}
+                                                <span class="badge bg-danger text-bold"><i class="fas fa-times me-1"></i>Rejected</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <form method="POST" action="{{ url_for('update_donation_status', donation_id=donation.id) }}" class="d-inline">
+                                                    <input type="hidden" name="status" value="accepted">
+                                                    <button type="submit" class="btn btn-sm btn-success btn-enhanced" title="Accept">
+                                                        <i class="fas fa-check"></i>
+                                                    </button>
+                                                </form>
+                                                <form method="POST" action="{{ url_for('update_donation_status', donation_id=donation.id) }}" class="d-inline">
+                                                    <input type="hidden" name="status" value="rejected">
+                                                    <button type="submit" class="btn btn-sm btn-danger btn-enhanced" title="Reject">
+                                                        <i class="fas fa-times"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <p class="text-muted text-readable">No donations to review</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4 card-enhanced">
+                <div class="card-header bg-info-gradient text-white border-0">
+                    <h5 class="mb-0 text-bold"><i class="fas fa-chart-bar me-2"></i>Quick Stats</h5>
+                </div>
+                <div class="card-body bg-medium-dark">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item bg-medium-dark d-flex justify-content-between align-items-center">
+                            <span class="text-bold"><i class="fas fa-users me-2 text-primary"></i>Total Users</span>
+                            <span class="badge bg-primary rounded-pill fs-5 text-bold">{{ (donations|map(attribute='user_id')|unique|list)|length if donations else 0 }}</span>
+                        </li>
+                        <li class="list-group-item bg-medium-dark d-flex justify-content-between align-items-center">
+                            <span class="text-bold"><i class="fas fa-coins me-2 text-success"></i>Total Points Distributed</span>
+                            <span class="badge bg-success rounded-pill fs-5 text-bold">{{ donations|sum(attribute='points_earned') if donations else 0 }}</span>
+                        </li>
+                        <li class="list-group-item bg-medium-dark d-flex justify-content-between align-items-center">
+                            <span class="text-bold"><i class="fas fa-ticket-alt me-2 text-warning"></i>Coupons Claimed</span>
+                            <span class="badge bg-warning rounded-pill fs-5 text-bold">{{ donations|list|length * 0.1 | int if donations else 0 }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm card-enhanced">
+                <div class="card-header bg-success-gradient text-white border-0">
+                    <h5 class="mb-0 text-bold"><i class="fas fa-tools me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body bg-medium-dark">
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('admin_donations') }}" class="btn btn-primary btn-enhanced">
+                            <i class="fas fa-list me-2"></i>View All Donations
+                        </a>
+                        <button class="btn btn-outline-primary btn-enhanced">
+                            <i class="fas fa-file-pdf me-2"></i>Generate Reports
+                        </button>
+                        <button class="btn btn-outline-primary btn-enhanced">
+                            <i class="fas fa-users me-2"></i>Manage Users
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
